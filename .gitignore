@@ -1,0 +1,17 @@
+# .NET 构建产物
+bin/
+obj/
+publish*/
+linux-publish/
+*.user
+*.suo
+
+# 本地部署脚本与设置（个人环境，不入库）
+.deploy/
+settings.json
+
+# 运行时输出
+输出/
+selftest/
+
+__pycache__/
