@@ -8,7 +8,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>音频格式转换</AssemblyName>
     <RootNamespace>AudioConvert</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
     <!-- NuGet 依赖（System.Text.Json 等）的绑定重定向写进 exe.config，部署时随 exe 一起 -->

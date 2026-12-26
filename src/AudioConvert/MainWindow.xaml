@@ -374,7 +374,7 @@
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                 <Border CornerRadius="9" Background="{StaticResource Panel2Brush}"
                         BorderBrush="{StaticResource BorderBrush2}" BorderThickness="1" Padding="10,5">
-                    <TextBlock Text="v1.0.0" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
+                    <TextBlock Text="v1.1.0" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
                 </Border>
                 <Button x:Name="OpenOutBtn" Content="打开输出文件夹" Style="{StaticResource GhostBtn}"
                         Padding="14,8" Margin="10,0,0,0" Click="OpenOutBtn_Click"/>
