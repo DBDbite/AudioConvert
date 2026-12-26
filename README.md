@@ -1,4 +1,4 @@
-# 音频格式转换（AudioConvert）v1.0.0
+# 音频格式转换（AudioConvert）v1.1.0
 
 12 种主流音频格式互转的桌面工具，Windows / Linux 双版，音质默认按源文件自动匹配，不虚胖。
 
@@ -8,7 +8,7 @@
 
 成品包在 [Releases](https://github.com/DBDbite/AudioConvert/releases) 页面：
 
-- **Windows**：`AudioConvert-v1.0.0-win64.zip`，解压双击即可运行
+- **Windows**：`AudioConvert-v1.1.0-win64.zip`（约 0.7 MB，.NET Framework 4.8，Win10 1903+ / Win11 自带运行时），解压双击即可运行；转换需要 ffmpeg，放到 exe 旁 `tools/ffmpeg/` 或加入系统 PATH
 - **Linux**：`AudioConvert-v1.0.0-linux64.zip`，解压后运行 `audio-convert`
 
 ## 功能
