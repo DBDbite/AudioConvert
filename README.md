@@ -8,7 +8,7 @@
 
 成品包在 [Releases](https://github.com/DBDbite/AudioConvert/releases) 页面：
 
-- **Windows**：`AudioConvert-v1.1.0-win64.zip`（约 0.7 MB，.NET Framework 4.8，Win10 1903+ / Win11 自带运行时），解压双击即可运行；转换需要 ffmpeg，放到 exe 旁 `tools/ffmpeg/` 或加入系统 PATH
+- **Windows**：`AudioConvert-v1.1.0-win64.zip`（约 57 MB，.NET Framework 4.8，Win10 1903+ / Win11 自带运行时），包内已带 ffmpeg / ffprobe，解压双击即可运行，不用另外装
 - **Linux**：`AudioConvert-v1.0.0-linux64.zip`，解压后运行 `audio-convert`
 
 ## 功能
