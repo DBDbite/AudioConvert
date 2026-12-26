@@ -456,8 +456,11 @@ public partial class MainWindow : Window
 
     void AddFolderBtn_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFolderDialog { Title = "选择包含音频的文件夹" };
-        if (dlg.ShowDialog() == true) AddPaths(new[] { dlg.FolderName });
+        // net48 无 OpenFolderDialog（.NET 8 新增），用 WinForms 文件夹选择框
+        using var dlg = new System.Windows.Forms.FolderBrowserDialog
+        { Description = "选择包含音频的文件夹", ShowNewFolderButton = true };
+        if (dlg.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+            AddPaths(new[] { dlg.SelectedPath });
     }
 
     async void AddPaths(IEnumerable<string> paths)
@@ -751,10 +754,15 @@ public partial class MainWindow : Window
     // ---------- 输出位置 ----------
     void BrowseOutBtn_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFolderDialog { Title = "选择输出文件夹", InitialDirectory = OutputDir };
-        if (dlg.ShowDialog() == true)
+        using var dlg = new System.Windows.Forms.FolderBrowserDialog
         {
-            _settings.OutputDir = dlg.FolderName;
+            Description = "选择输出文件夹",
+            ShowNewFolderButton = true,
+            SelectedPath = Directory.Exists(OutputDir) ? OutputDir : "",
+        };
+        if (dlg.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+        {
+            _settings.OutputDir = dlg.SelectedPath;
             SaveSettings();
             OnOutModeChanged();
         }
@@ -800,7 +808,7 @@ public partial class MainWindow : Window
     {
         _lastOverall = frac;
         var parent = (FrameworkElement)OverallBar.Parent;
-        double w = Math.Max(0, parent.ActualWidth) * Math.Clamp(frac, 0, 1);
+        double w = Math.Max(0, parent.ActualWidth) * Compat.Clamp(frac, 0, 1);
         OverallBar.BeginAnimation(WidthProperty,
             new DoubleAnimation(w, TimeSpan.FromMilliseconds(240))
             { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });

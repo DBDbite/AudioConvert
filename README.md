@@ -28,7 +28,7 @@
 
 ### Windows 版
 
-双击 `音频格式转换.exe` 即可，不用安装（单文件，自带运行库）。
+双击 `音频格式转换.exe` 即可，不用安装。Windows 版基于 .NET Framework 4.8（Win10 1903+ / Win11 系统自带），exe 约 331 KB，旁边的依赖 dll 和 `音频格式转换.exe.config` 不要删，整文件夹一起拷。
 
 ### Linux 版
 
@@ -44,17 +44,17 @@ Linux 默认输出到 `~/Music/音频转换输出`，设置存在 `~/.config/aud
 
 ## 从源码构建
 
-需要 .NET 8 SDK。两版共用转换核心 `src/AudioConvert/Converter.cs`（UI 无关），Windows 版是 WPF，Linux 版是 Avalonia 11.2.5。
+Windows 版需要 .NET SDK（目标框架 .NET Framework 4.8，WPF）；Linux 版需要 .NET 8 SDK（Avalonia 11.2.5）。两版共用转换核心 `src/AudioConvert/Converter.cs`（UI 无关）。
 
 ```bash
-# Windows 版（在 Windows 上，或带 EnableWindowsTargeting 交叉编译）
-dotnet publish src/AudioConvert -c Release -r win-x64 --self-contained true
+# Windows 版（在 Windows 上构建，产物在 src/AudioConvert/bin/Release/net48/publish/，整目录一起部署）
+dotnet publish src/AudioConvert -c Release
 
 # Linux 版
 dotnet publish src/AudioConvert.Linux -c Release -r linux-x64 --self-contained true
 ```
 
-构建产物是单文件。发布时记得把 ffmpeg / ffprobe 放到产物旁的 `tools/ffmpeg/`。
+Linux 构建产物是单文件；Windows 产物是 exe + 依赖 dll + exe.config 整目录。发布时记得把 ffmpeg / ffprobe 放到产物旁的 `tools/ffmpeg/`。
 
 ## 说明
 

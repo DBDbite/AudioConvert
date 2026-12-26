@@ -102,7 +102,7 @@ public static class FfmpegLocator
 
     static string? Find(string name)
     {
-        var exe = OperatingSystem.IsWindows() ? name + ".exe" : name;
+        var exe = name + ".exe"; // net48 只跑 Windows
         foreach (var dir in CandidateDirs())
         {
             var p = Path.Combine(dir, exe);
@@ -135,7 +135,7 @@ public static class Converter
             RedirectStandardError = true,
             RedirectStandardInput = true,
         };
-        foreach (var a in args) psi.ArgumentList.Add(a);
+        psi.Arguments = string.Join(" ", args.Select(Compat.QuoteArg));
         return psi;
     }
 
@@ -273,7 +273,7 @@ public static class Converter
                 else
                 {
                     // 取不低于源码率的最小标准档(源 200k -> 256k 不降质;源 128k -> 128k 不虚胖)
-                    target = steps.FirstOrDefault(x => x >= probe.BitRateKbps - 4, 320);
+                    target = steps.Where(x => x >= probe.BitRateKbps - 4).DefaultIfEmpty(320).First();
                     description = $"源 {probe.BitRateKbps} kbps → {target} kbps";
                 }
                 if (f.MaxBitrateKbps > 0) target = Math.Min(target, f.MaxBitrateKbps);
@@ -430,7 +430,7 @@ public static class Converter
                 });
                 using var reg = ct.Register(() =>
                 {
-                    try { if (!p.HasExited) p.Kill(entireProcessTree: true); } catch { }
+                    try { Compat.KillTree(p); } catch { }
                 });
                 string? line;
                 while ((line = await p.StandardOutput.ReadLineAsync()) != null)
@@ -439,7 +439,7 @@ public static class Converter
                         line.StartsWith("out_time_ms=") &&
                         long.TryParse(line["out_time_ms=".Length..], out var us) && us > 0)
                     {
-                        progress.Report(Math.Clamp(us / 1_000_000.0 / probe.DurationSec, 0, 1));
+                        progress.Report(Compat.Clamp(us / 1_000_000.0 / probe.DurationSec, 0, 1));
                     }
                 }
                 await p.WaitForExitAsync();
@@ -463,7 +463,8 @@ public static class Converter
             {
                 try
                 {
-                    File.Move(tmp, output, overwrite: true);
+                    if (File.Exists(output)) File.Delete(output);
+                    File.Move(tmp, output);
                 }
                 catch (Exception ex)
                 {
